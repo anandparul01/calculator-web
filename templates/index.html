@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Calculator</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="calculator">
+        <h1>Calculator</h1>
+        <form method="POST">
+            <input type="text" name="expression" id="display" placeholder="0" readonly>
+            <div class="buttons">
+                <button type="button" onclick="press('7')">7</button>
+                <button type="button" onclick="press('8')">8</button>
+                <button type="button" onclick="press('9')">9</button>
+                <button type="button" onclick="press('/')">/</button>
+
+                <button type="button" onclick="press('4')">4</button>
+                <button type="button" onclick="press('5')">5</button>
+                <button type="button" onclick="press('6')">6</button>
+                <button type="button" onclick="press('*')">*</button>
+
+                <button type="button" onclick="press('1')">1</button>
+                <button type="button" onclick="press('2')">2</button>
+                <button type="button" onclick="press('3')">3</button>
+                <button type="button" onclick="press('-')">-</button>
+
+                <button type="button" onclick="press('0')">0</button>
+                <button type="button" onclick="press('.')">.</button>
+                <button type="submit">=</button>
+                <button type="button" onclick="press('+')">+</button>
+
+                <button type="button" onclick="clearDisplay()" class="clear">C</button>
+            </div>
+        </form>
+        {% if result %}
+            <div class="result">Result: {{ result }}</div>
+        {% endif %}
+    </div>
+
+    <script>
+        function press(char) {
+            document.getElementById('display').value += char;
+        }
+        function clearDisplay() {
+            document.getElementById('display').value = '';
+        }
+    </script>
+</body>
+</html>
